@@ -2,7 +2,7 @@
 
 <p align="center"><img src="art/about-hello.svg" width="410" alt="Hi, I'm Shree Shanth. Maestro, after midnight.">
 <img src="art/about-idea.svg" width="410" alt="I take a vague idea and don't leave it alone until somebody's using it. Mostly AI agents, plus the websites, servers and databases that keep them honest.">
-<img src="art/about-crew.svg" width="410" alt="I design it and check it. Claude types. Diet Coke handles the rest.">
+<img src="art/about-crew.svg" width="410" alt="I design the architecture and the UI/UX. Claude is my pair programmer. We build it together. Diet Coke handles the rest.">
 <img src="art/about-day.svg" width="410" alt="By day, final year electrical engineering at CIT Chennai. It explains the Arduino. Nothing else.">
 <img src="art/about-page.svg" width="410" alt="House rule one: show the page. If an agent can't point to where it read something, it didn't read it.">
 <img src="art/about-human.svg" width="410" alt="House rule two: ask the human. Anything that costs money waits for a person to say yes."></p>
