@@ -1,4 +1,5 @@
-// Draws the last year of contributions as a city at night: a building is a week, and the taller it is the more there was.
+// Draws the last year of contributions as a city block at night, seen from its corner: a building is a day, and the
+// taller it is the more there was. The view is the one Jason Long's Isometric Contributions made famous.
 // Runs every night in .github/workflows/year.yml. No packages: only Node and GitHub's own API.
 import { readFileSync, writeFileSync } from "node:fs";
 import { TONES, voxels } from "./voxels.mjs";
@@ -22,37 +23,50 @@ for (const d of days) streak = Math.max(streak, (run = d.n ? run + 1 : 0));
 
 let seed = 7; // the same city every night, apart from what changed
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, f1 = (n) => +n.toFixed(1);
-const words = json("./words.json"), W = 1200, H = 600, GROUND = 478, LEFT = 46, STEP = 20.7, B = 15, DX = 5;
+const words = json("./words.json"), W = 1200, H = 760, A = 18, Bv = 9, X0 = 170, Y0 = 138, TALL = 205;
 const text = (key, x, y, size, fill, right = false) => { const o = words[key], k = size / 100; return `<path transform="translate(${f1(right ? x - o.w * k : x)} ${y}) scale(${k})" fill="${fill}" d="${o.d}"/>`; };
-const number = (n, x, y, size, fill, right = false) => { const g = [...String(n)].map((c) => words["n" + c]), k = size / 100, w = g.reduce((a, o) => a + o.w * k * 0.9, 0); let at = right ? x - w : x; return g.map((o) => { const p = `<path transform="translate(${f1(at)} ${y}) scale(${f1(k * 0.9 * 100) / 100} ${k})" fill="${fill}" d="${o.d}"/>`; at += o.w * k * 0.9; return p; }).join(""); };
+const wide = (n, size) => [...String(n)].reduce((a, c) => a + words["n" + c].w * size * 0.009, 0);
+const number = (n, x, y, size, fill) => { let at = x; return [...String(n)].map((c) => { const o = words["n" + c], p = `<path transform="translate(${f1(at)} ${y}) scale(${(size * 0.009).toFixed(3)} ${size / 100})" fill="${fill}" d="${o.d}"/>`; at += o.w * size * 0.009; return p; }).join(""); };
 
-let sky = "", far = "", city = "", months = "";
-for (let i = 0; i < 90; i++) {
-  const x = f1(rnd() * W), y = f1(20 + rnd() * 330);
-  if ((x < 420 && y < 205) || (x > 540 && y < 140)) continue; // not behind the words
-  sky += `<circle cx="${x}" cy="${y}" r="${f1(0.8 + rnd() * 1.3)}" fill="#fff" opacity="${f1(0.25 + rnd() * 0.5)}"${i % 4 ? "" : ` class="tw" style="animation-delay:${f1(-rnd() * 5)}s"`}/>`;
+// a place on the ground (w weeks along, d days across, z up) to a place in the picture
+const at = (w, d, z = 0) => `${f1(X0 + (w - d) * A)} ${f1(Y0 + (w + d) * Bv - z)}`;
+const floor = (w, d, lw, ld) => `M${at(w, d)}L${at(w + lw, d)}L${at(w + lw, d + ld)}L${at(w, d + ld)}z`;
+const box = (w, d, z, lw, ld, h, [front, top, side]) => `<path fill="${front}" d="M${at(w, d + ld, z)}L${at(w + lw, d + ld, z)}L${at(w + lw, d + ld, z + h)}L${at(w, d + ld, z + h)}z"/><path fill="${side}" d="M${at(w + lw, d + ld, z)}L${at(w + lw, d, z)}L${at(w + lw, d, z + h)}L${at(w + lw, d + ld, z + h)}z"/><path fill="${top}" d="M${at(w, d, z + h)}L${at(w + lw, d, z + h)}L${at(w + lw, d + ld, z + h)}L${at(w, d + ld, z + h)}z"/>`;
+
+const LEVELS = [["blue", 0], ["purple", 3], ["pink", 7], ["orange", 14], ["yellow", 25]], level = (n) => LEVELS.findLast(([, from]) => n >= from)[0];
+let sky = "", empty = "", city = "", months = "", flag = "", first = true;
+for (let i = 0; i < 80; i++) { const x = rnd() * W, y = rnd() * 420; if (y > 90 + x * 0.36 || (x > 640 && y < 250)) continue; sky += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(0.8 + rnd() * 1.2)}" fill="#fff" opacity="${f1(0.25 + rnd() * 0.5)}"${i % 4 ? "" : ` class="tw" style="animation-delay:${f1(-rnd() * 5)}s"`}/>`; }
+
+const lots = [];
+weeks.forEach((week, w) => week.forEach((day) => lots.push({ w, d: new Date(`${day.date}T00:00:00Z`).getUTCDay(), ...day })));
+lots.sort((a, b) => a.w + a.d - b.w - b.d || a.w - b.w); // the far ones first
+for (const { w, d, n } of lots) {
+  if (!n) { empty += floor(w + 0.08, d + 0.08, 0.84, 0.84); continue; }
+  const h = 9 + (n / busiest) ** 0.62 * TALL, tone = level(n), inset = 0.09, size = 1 - inset * 2, w0 = w + inset, d0 = d + inset, lit = tone === "yellow" ? "#fff" : "#ffe27f";
+  // windows: dashed lines down the two walls we see
+  let rows = "";
+  if (h > 20) for (const k of [0.3, 0.7]) for (const wall of [at(w0 + size * k, d0 + size, h - 5), at(w0 + size, d0 + size * k, h - 5)]) rows += `M${wall}v${f1(-(5 - h) - 4)}`;
+  city += `<g class="up" style="animation-delay:${(w * 0.02).toFixed(2)}s">${box(w0, d0, 0, size, size, h, TONES[tone])}${rows ? `<path d="${rows}" stroke="${lit}" stroke-width="2.6" stroke-dasharray="${rnd() < 0.5 ? "3.4 4" : "3.4 4 3.4 11.4"}" opacity=".9"${rnd() < 0.2 ? ` class="bl" style="animation-delay:${f1(-rnd() * 7)}s"` : ""}/>` : ""}</g>`;
+  if (n === busiest && first) { first = false; const [x, y] = at(w + 0.5, d + 0.5, h).split(" ").map(Number), wd = wide(n, 26) + 20; flag = `<path stroke="#f4f4f4" stroke-width="2.500" d="M${x} ${y}v-44"/><rect x="${x}" y="${y - 46}" width="${f1(wd)}" height="32" fill="#f4f4f4"/>${number(n, x + 10, y - 20.500, 26, "#101010")}`; }
 }
-for (let x = 0; x < W; ) { const w = 26 + rnd() * 44, h = 40 + rnd() * 92; far += `M${f1(x)} ${GROUND}v${f1(-h)}h${f1(w)}V${GROUND}z`; x += w - 1; }
 
-const top = Math.max(...weeks.map((w) => w.reduce((a, d) => a + d.n, 0)));
-weeks.forEach((week, i) => {
-  const n = week.reduce((a, d) => a + d.n, 0), x = f1(LEFT + i * STEP), first = week.find((d) => d.date.endsWith("-01") || +d.date.slice(8) <= 7);
-  if (first && week.some((d) => d.date.endsWith("-01")) && i > 0 && i < weeks.length - 1) months += text(["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"][+week.find((d) => d.date.endsWith("-01")).date.slice(5, 7) - 1], x, 572, 15, "#8b9099");
-  if (!n) return void (city += `<path fill="#23262e" d="M${x} ${GROUND}v-5h${B}v5z"/>`);
-  const floors = Math.max(1, Math.round((n / top) ** 0.55 * 25)), h = floors * 11 + 6, y = GROUND - h, tone = n >= top * 0.55 ? "yellow" : n >= top * 0.3 ? "orange" : n >= top * 0.15 ? "pink" : n >= top * 0.06 ? "purple" : "blue", [front, edge, side] = TONES[tone];
-  const share = week.filter((d) => d.n).length / 7, lit = tone === "yellow" || tone === "orange" ? "#fff" : "#ffe27f", dark = side;
-  let windows = "";
-  for (let f = 0; f < floors; f++) for (const c of [2.6, 8.8]) { const on = rnd() < 0.25 + share * 0.7; windows += `<rect x="${f1(x + c)}" y="${f1(y + 6 + f * 11)}" width="3.8" height="5.6" fill="${on ? lit : dark}"${on && rnd() < 0.09 ? ` class="bl" style="animation-delay:${f1(-rnd() * 7)}s"` : ""}/>`; }
-  city += `<g class="up" style="animation-delay:${f1(i * 0.03 * 10) / 10}s"><path fill="${side}" d="M${x + B} ${GROUND}v${-h}l${DX} ${-DX}v${h + DX}z"/><path fill="${edge}" d="M${x} ${y}l${DX} ${-DX}h${B}l${-DX} ${DX}z"/><path fill="${front}" d="M${x} ${GROUND}v${-h}h${B}v${h}z"/>${windows}${n === top ? `<path stroke="#c9ccd1" stroke-width="2" d="M${x + 9} ${y - 3}v-24"/><circle class="bl" cx="${x + 9}" cy="${y - 29}" r="3.4" fill="#ff2a1f"/>` : ""}</g>`;
-});
+// the street in front, with the months painted beside it
+const NAMES = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+weeks.forEach((week, w) => { const one = week.find((d) => d.date.endsWith("-01")); if (!one || w > weeks.length - 3) return; const o = words[NAMES[+one.date.slice(5, 7) - 1]], [x, y] = at(w + 1.900, 10.900).split(" "); months += `<path transform="matrix(.215 .1075 -.16 .08 ${x} ${y})" fill="#aab0bb" d="${o.d}"/>`; });
+const dark = ["#17181c", "#2b2d33", "#0c0d10"], red = TONES.red, white = ["#e4e4e4", "#ffffff", "#bdbdbd"];
+const car = box(0.2, 0.1, 0, 0.5, 0.3, 7, dark) + box(2.300, 0.1, 0, 0.45, 0.3, 6, dark) + box(0, 0.35, 3, 3, 0.55, 5, red) + box(0.7, 0.2, 3, 1.100, 0.85, 6, red) + box(1.100, 0.45, 9, 0.5, 0.35, 4, white) + box(0.2, 0.95, 0, 0.5, 0.3, 7, dark) + box(2.300, 0.95, 0, 0.45, 0.3, 6, dark) + box(-0.1, 0.1, 9, 0.35, 1.100, 5, red) + box(2.900, 0.1, 2, 0.3, 1.100, 3, white);
 
 // wider numbers than the voxel letters have, so an 8 reads as an 8
 const DIGITS = [".##.#..##..##..#.##.", ".#..##...#...#..###.", "###....#.##.#...####", "###....#.##....####.", "#..##..#####...#...#", "#####...###....####.", ".####...###.#..#.##.", "####...#..#..#...#..", ".##.#..#.##.#..#.##.", ".##.#..#.###...####."].map((d) => d.match(/.{4}/g));
-const big = voxels([0, 1, 2, 3, 4].map((y) => [...String(total)].map((c) => DIGITS[c][y]).join(".")), "pink", { size: 15 }), moon = voxels(["...####..", ".####....", ".###.....", "###......", "###......", "###......", ".###....#", ".#######.", "...####.."], "yellow", { size: 8 });
-const car = voxels(["#.......##........", "#.....#####.......", "##################", "..xxx........xxx..", "..xxx........xxx.."], "red", { size: 5, deep: 0.4, tone2: "dark" });
-const stat = (n, label, x) => number(n, x, 92, 50, "#f4f4f4", true) + text(label, x, 122, 23, "#a8a8a8", true);
-const css = "@keyframes up{from{transform:translateY(40px)}}.up{animation:up .7s cubic-bezier(.2,.9,.3,1) both}@keyframes tw{50%{opacity:.1}}.tw{animation:tw 4s ease-in-out infinite}@keyframes bl{0%,60%{opacity:1}65%,92%{opacity:.15}97%{opacity:1}}.bl{animation:bl 7s linear infinite}@keyframes go{from{transform:translateX(-120px)}to{transform:translateX(1320px)}}.go{animation:go 11s linear infinite}@keyframes fl{50%{transform:translateY(-6px)}}.fl{animation:fl 6s ease-in-out infinite}@media (prefers-reduced-motion:reduce){*{animation:none!important}}";
-writeFileSync(here("../art/city.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${total} contributions in the last year, private work included. ${busiest} on the busiest day, ${active} days at it, ${streak} days in a row."><style>${css}</style><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#0b0d14"/><stop offset=".62" stop-color="#141a33"/><stop offset=".8" stop-color="#2a2250"/></linearGradient><clipPath id="c"><rect width="${W}" height="${H}" rx="26"/></clipPath></defs><g clip-path="url(#c)"><rect width="${W}" height="${H}" fill="url(#s)"/>${sky}<g transform="translate(560 44) rotate(-14)"><g class="fl">${moon.svg}</g></g><path fill="#1d2140" d="${far}"/>${city}
-<rect y="${GROUND}" width="${W}" height="${H - GROUND}" fill="#101010"/><rect y="${GROUND}" width="${W}" height="5" fill="#3a3f4b"/><rect y="${GROUND + 5}" width="${W}" height="56" fill="#1c1e24"/><path stroke="#f4f4f4" stroke-width="3" stroke-dasharray="26 22" opacity=".5" d="M0 ${GROUND + 34}H${W}"/><g class="go"><g transform="translate(0 ${GROUND + 27})">${car.svg}</g></g>${months}
-<g transform="translate(46 40)">${big.svg}</g>${text("contributions in the last year", 46, 158, 32, "#f4f4f4")}${mine && Object.keys(mine).length || got.restrictedContributionsCount ? text("private work included", 46, 186, 23, "#a8a8a8") : ""}${stat(busiest, "on the busiest day", 800)}${stat(active, "days at it", 950)}${stat(streak, "days in a row, once", 1154)}<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="25" fill="none" stroke="#fff" opacity=".14" stroke-width="2"/></g></svg>\n`);
+const big = voxels([0, 1, 2, 3, 4].map((y) => [...String(total)].map((c) => DIGITS[c][y]).join(".")), "pink", { size: 21 });
+const moon = voxels(["...####..", ".####....", ".###.....", "###......", "###......", "###......", ".###....#", ".#######.", "...####.."], "yellow", { size: 7 });
+const stat = (n, label, y) => number(n, 46, y, 58, "#f4f4f4") + text(label, 46 + Math.max(wide(n, 58) + 16, 0), y, 34, "#b4b4b4");
+const legend = `<g transform="translate(${W - 46 - 256} 252)">${text("quiet", 0, 20, 27, "#a8a8a8")}${LEVELS.map(([t], i) => `<rect x="${68 + i * 27}" y="2" width="21" height="21" fill="${TONES[t][0]}"/>`).join("")}${text("loud", 256, 20, 27, "#a8a8a8", true)}</g>`;
+const css = `@keyframes up{from{transform:translateY(26px)}}.up{animation:up .7s cubic-bezier(.2,.9,.3,1) both}@keyframes tw{50%{opacity:.1}}.tw{animation:tw 4s ease-in-out infinite}@keyframes bl{0%,60%{opacity:.9}65%,92%{opacity:.2}97%{opacity:.9}}.bl{animation:bl 7s linear infinite}@keyframes go{from{transform:translate(${-6 * A}px,${-6 * Bv}px)}to{transform:translate(${72 * A}px,${72 * Bv}px)}}.go{animation:go 10s linear infinite}@keyframes fl{50%{transform:translateY(-6px)}}.fl{animation:fl 6s ease-in-out infinite}@media (prefers-reduced-motion:reduce){*{animation:none!important}}`;
+const line = (d) => `M${at(-14, d)}L${at(74, d)}`;
+writeFileSync(here("../art/year.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${total} contributions in the last year, private work included. ${busiest} on the busiest day, ${active} days at it, ${streak} days in a row."><style>${css}</style><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#0b0d14"/><stop offset="1" stop-color="#1d1f45"/></linearGradient><clipPath id="c"><rect width="${W}" height="${H}" rx="26"/></clipPath></defs><g clip-path="url(#c)"><rect width="${W}" height="${H}" fill="url(#s)"/>${sky}<g transform="translate(52 40) rotate(-14)"><g class="fl">${moon.svg}</g></g>
+${box(-0.4, -0.4, -12, weeks.length + 0.8, 7.800, 12, ["#262a3a", "#171a26", "#1c1f2c"])}<path fill="#2a2f42" d="${empty}"/>${city}${flag}
+<path fill="#0f1015" d="${floor(-14, 8.300, 88, 1.900)}"/><path stroke="#4a4f5e" stroke-width="3" d="${line(8.300)}${line(10.200)}"/><path stroke="#f4f4f4" stroke-width="3" stroke-dasharray="22 20" opacity=".55" d="${line(9.250)}"/>${months}<g transform="translate(${-8.600 * A} ${8.600 * Bv})"><g class="go">${car}</g></g>
+<g transform="translate(${W - 46 - big.w} 44)">${big.svg}</g>${text("contributions in the last year", W - 46, 204, 40, "#f4f4f4", true)}${Object.keys(mine).length || got.restrictedContributionsCount ? text("private work included", W - 46, 238, 29, "#a8a8a8", true) : ""}${legend}
+${stat(busiest, "on the busiest day", 578)}${stat(active, "days at it", 644)}${stat(streak, "days in a row, once", 710)}<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="25" fill="none" stroke="#fff" opacity=".14" stroke-width="2"/></g></svg>\n`);
 console.log({ total, busiest, active, streak });
