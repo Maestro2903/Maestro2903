@@ -44,9 +44,9 @@ By day, final year electrical engineering at CIT Chennai. It explains the Arduin
 
 <br />
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="art/nights-dark.svg"><img src="art/nights-light.svg" width="100%" alt="A year of late nights"></picture><a href="https://github.com/Maestro2903?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="art/year-dark.svg"><img src="art/year-light.svg" width="100%" alt="Contributions in the last year, a block for each day"></picture></a></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="art/nights-dark.svg"><img src="art/nights-light.svg" width="100%" alt="A year of late nights"></picture><a href="https://github.com/Maestro2903?tab=repositories"><img src="art/city.svg" width="100%" alt="The last year of contributions as a city at night, a building for each week"></a></p>
 
-<sub>One block, one day. Taller means more Diet Coke. <a href="scripts/year.mjs">A small script</a> draws it again every night, because I won't.</sub>
+<sub>One building, one week. Taller means more Diet Coke. <a href="scripts/year.mjs">A small script</a> draws it again every night, because I won't.</sub>
 
 <br />
 
