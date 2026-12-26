@@ -1,4 +1,4 @@
-<p align="center"><a href="https://maestro.shreeshanthr2006.workers.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="SHREE.SHANTH.R, known as Maestro. Vague ideas in. Working things out. Chennai, India."></picture></a></p>
+<p align="center"><a href="https://maestro.shreeshanthr2006.workers.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="art/hero-dark.svg"><img src="art/hero-light.svg" width="100%" alt="SHREE.SHANTH.R, known as Maestro. Vague ideas in. Working things out. Chennai, India."></picture></a></p>
 
 Hi, I'm **Shree Shanth**. Maestro, after midnight.
 
@@ -13,9 +13,9 @@ By day, final year electrical engineering at CIT Chennai. It explains the Arduin
 
 <br />
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/staff-dark.svg"><img src="assets/staff-light.svg" width="100%" alt="The projects at Maestro: staff only"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="art/staff-dark.svg"><img src="art/staff-light.svg" width="100%" alt="The projects at Maestro: staff only"></picture></p>
 
-<p align="center"><a href="https://github.com/Maestro2903/tender-agent-nextjs"><img src="assets/badge-tender.svg" width="33.3%" alt="Tender Desk"></a><a href="https://github.com/Maestro2903/parts-desk"><img src="assets/badge-parts.svg" width="33.3%" alt="Parts Desk"></a><a href="https://github.com/Maestro2903/maestro-lyrics"><img src="assets/badge-lyrics.svg" width="33.3%" alt="Maestro lyrics"></a><a href="https://github.com/Maestro2903/J.A.R.V.I.S"><img src="assets/badge-jarvis.svg" width="33.3%" alt="J.A.R.V.I.S"></a><a href="https://github.com/Maestro2903/YOLO"><img src="assets/badge-yolo.svg" width="33.3%" alt="YOLO"></a><a href="https://github.com/Maestro2903/GUHAS-JEWEL-WEB"><img src="assets/badge-guhas.svg" width="33.3%" alt="Guhas Jewel"></a></p>
+<p align="center"><a href="https://github.com/Maestro2903/tender-agent-nextjs"><img src="art/badge-tender.svg" width="33.3%" alt="Tender Desk"></a><a href="https://github.com/Maestro2903/parts-desk"><img src="art/badge-parts.svg" width="33.3%" alt="Parts Desk"></a><a href="https://github.com/Maestro2903/maestro-lyrics"><img src="art/badge-lyrics.svg" width="33.3%" alt="Maestro lyrics"></a><a href="https://github.com/Maestro2903/J.A.R.V.I.S"><img src="art/badge-jarvis.svg" width="33.3%" alt="J.A.R.V.I.S"></a><a href="https://github.com/Maestro2903/YOLO"><img src="art/badge-yolo.svg" width="33.3%" alt="YOLO"></a><a href="https://github.com/Maestro2903/GUHAS-JEWEL-WEB"><img src="art/badge-guhas.svg" width="33.3%" alt="Guhas Jewel"></a></p>
 
 **001 · <a href="https://github.com/Maestro2903/tender-agent-nextjs">Tender Desk</a>** · <a href="https://tender-agent-nextjs.vercel.app">live</a><br>Reads government tenders every morning so nobody else has to. Shows the page behind every fact. Never bids without asking first.<br><sub>Next.js · LangGraph · Claude · Postgres</sub>
 
@@ -31,7 +31,7 @@ By day, final year electrical engineering at CIT Chennai. It explains the Arduin
 
 <br />
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/toolbox-dark.svg"><img src="assets/toolbox-light.svg" width="100%" alt="What is in the toolbox"></picture><img src="assets/ticker.svg" width="100%" alt="TypeScript, Python, Swift, Next.js, React, Postgres, AI agents, LangGraph, Claude, Whisper, Supabase, Docker"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="art/toolbox-dark.svg"><img src="art/toolbox-light.svg" width="100%" alt="What is in the toolbox"></picture><img src="art/ticker.svg" width="100%" alt="TypeScript, Python, Swift, Next.js, React, Postgres, AI agents, LangGraph, Claude, Whisper, Supabase, Docker"></p>
 
 - **TypeScript** · JavaScript, but it argues back.
 - **Python** · Indentation as a lifestyle.
@@ -44,7 +44,7 @@ By day, final year electrical engineering at CIT Chennai. It explains the Arduin
 
 <br />
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nights-dark.svg"><img src="assets/nights-light.svg" width="100%" alt="A year of late nights"></picture><a href="https://github.com/Maestro2903?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/year-dark.svg"><img src="assets/year-light.svg" width="100%" alt="Contributions in the last year, a block for each day"></picture></a></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="art/nights-dark.svg"><img src="art/nights-light.svg" width="100%" alt="A year of late nights"></picture><a href="https://github.com/Maestro2903?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="art/year-dark.svg"><img src="art/year-light.svg" width="100%" alt="Contributions in the last year, a block for each day"></picture></a></p>
 
 <sub>One block, one day. Taller means more Diet Coke. <a href="scripts/year.mjs">A small script</a> draws it again every night, because I won't.</sub>
 
@@ -59,6 +59,6 @@ By day, final year electrical engineering at CIT Chennai. It explains the Arduin
 
 <br />
 
-<p align="center"><img src="assets/end.svg" width="100%" alt="And that's the end. No cats were harmed. One fell asleep."></p>
+<p align="center"><img src="art/end.svg" width="100%" alt="And that's the end. No cats were harmed. One fell asleep."></p>
 
-<p align="center"><a href="https://maestro.shreeshanthr2006.workers.dev"><img src="assets/button-site.svg" height="44" alt="See the site"></a>&nbsp;&nbsp;<a href="https://www.internzo.com"><img src="assets/button-internzo.svg" height="44" alt="Internzo"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/shreeshanthr"><img src="assets/button-linkedin.svg" height="44" alt="LinkedIn"></a></p>
+<p align="center"><a href="https://maestro.shreeshanthr2006.workers.dev"><img src="art/button-site.svg" height="44" alt="See the site"></a>&nbsp;&nbsp;<a href="https://www.internzo.com"><img src="art/button-internzo.svg" height="44" alt="Internzo"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/shreeshanthr"><img src="art/button-linkedin.svg" height="44" alt="LinkedIn"></a></p>

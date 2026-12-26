@@ -31,6 +31,6 @@ for (const [mode, ink, floor] of [["light", "#101010", "#dfe3ee"], ["dark", "#f4
     city += `<g class="w" style="animation-delay:${(i * 0.025).toFixed(3)}s">${col}</g>`;
   });
   const n = voxels(word(String(cal.totalContributions)), mode === "dark" ? "pink" : "blue", { size: 12 }), k = 0.34;
-  writeFileSync(here(`../assets/year-${mode}.svg`), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${cal.totalContributions} contributions in the last year"><style>@keyframes up{from{transform:translateY(26px)}}.w{animation:up .5s ease-out both}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><g transform="translate(40 20)">${n.svg}</g><path transform="translate(${40 + n.w + 18} 76) scale(${k})" fill="${ink}" d="${line.d}"/>${city}</svg>\n`);
+  writeFileSync(here(`../art/year-${mode}.svg`), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${cal.totalContributions} contributions in the last year"><style>@keyframes up{from{transform:translateY(26px)}}.w{animation:up .5s ease-out both}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><g transform="translate(40 20)">${n.svg}</g><path transform="translate(${40 + n.w + 18} 76) scale(${k})" fill="${ink}" d="${line.d}"/>${city}</svg>\n`);
 }
 console.log(cal.totalContributions, "contributions,", cal.weeks.length, "weeks");
