@@ -31,7 +31,7 @@ By day, final year electrical engineering at CIT Chennai. It explains the Arduin
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="art/toolbox-dark.svg"><img src="art/toolbox-light.svg" width="100%" alt="What is in the toolbox"></picture><img src="art/ticker.svg" width="100%" alt="TypeScript, Python, Swift, Next.js, React, Postgres, AI agents, LangGraph, Claude, Whisper, Supabase, Docker"></p>
 
 <p align="center"><img src="art/tools-one.svg" width="410" alt="TypeScript: JavaScript, but it argues back. Python: indentation as a lifestyle. Swift: for the apps. Fast, as advertised. Claude: the pair programmer. Doesn't sleep either.">
-<img src="art/tools-two.svg" width="410" alt="Postgres: the elephant never forgets. Supabase: a database that says yes. Docker: works on my machine. Now on yours too. Arduino: plus, minus, a blinking LED. Hello, world."></p>
+<img src="art/tools-next.svg" width="410" alt="Postgres: the elephant never forgets. Next.js: React, with opinions about folders. Docker: works on my machine. Now on yours too. Arduino: plus, minus, a blinking LED. Hello, world."></p>
 
 <br />
 
