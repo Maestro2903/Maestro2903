@@ -17,45 +17,36 @@ By day, final year electrical engineering at CIT Chennai. It explains the Arduin
 
 <p align="center"><a href="https://github.com/Maestro2903/tender-agent-nextjs"><img src="art/badge-tender.svg" width="33.3%" alt="Tender Desk"></a><a href="https://github.com/Maestro2903/parts-desk"><img src="art/badge-parts.svg" width="33.3%" alt="Parts Desk"></a><a href="https://github.com/Maestro2903/maestro-lyrics"><img src="art/badge-lyrics.svg" width="33.3%" alt="Maestro lyrics"></a><a href="https://github.com/Maestro2903/J.A.R.V.I.S"><img src="art/badge-jarvis.svg" width="33.3%" alt="J.A.R.V.I.S"></a><a href="https://github.com/Maestro2903/YOLO"><img src="art/badge-yolo.svg" width="33.3%" alt="YOLO"></a><a href="https://github.com/Maestro2903/GUHAS-JEWEL-WEB"><img src="art/badge-guhas.svg" width="33.3%" alt="Guhas Jewel"></a></p>
 
-**001 · <a href="https://github.com/Maestro2903/tender-agent-nextjs">Tender Desk</a>** · <a href="https://tender-agent-nextjs.vercel.app">live</a><br>Reads government tenders every morning so nobody else has to. Shows the page behind every fact. Never bids without asking first.<br><sub>Next.js · LangGraph · Claude · Postgres</sub>
+<p align="center"><a href="https://github.com/Maestro2903/tender-agent-nextjs"><img src="art/plot-tender.svg" width="410" alt="Tender Desk. Reads government tenders every morning so nobody else has to. Shows the page behind every fact. Never bids without asking. Next.js, LangGraph, Claude, Postgres."></a>
+<a href="https://github.com/Maestro2903/parts-desk"><img src="art/plot-parts.svg" width="410" alt="Parts Desk. Takes spare part orders in Tamil, Hindi and English. Not allowed to make up a price. TypeScript, Python, Docker."></a>
+<a href="https://github.com/Maestro2903/maestro-lyrics"><img src="art/plot-lyrics.svg" width="410" alt="Maestro lyrics. Every word as it's sung, over your Mac. The lock screen too. Karaoke, for people who'd never. Swift."></a>
+<a href="https://github.com/Maestro2903/J.A.R.V.I.S"><img src="art/plot-jarvis.svg" width="410" alt="J.A.R.V.I.S, in progress. Hears you. Says it back. That's it, for now. Python, Pipecat, Whisper, Kokoro."></a>
+<a href="https://github.com/Maestro2903/YOLO"><img src="art/plot-yolo.svg" width="410" alt="YOLO. Knows your face from a webcam. Can open an actual lock. Bad news for my friends. YOLOv8, DeepFace, TypeScript, Arduino."></a>
+<a href="https://github.com/Maestro2903/GUHAS-JEWEL-WEB"><img src="art/plot-guhas.svg" width="410" alt="Guhas Jewel. A jewellery showroom, online. The shiny part is out front. The dashboard is in the back. Next.js, Supabase, Turborepo."></a></p>
 
-**002 · <a href="https://github.com/Maestro2903/parts-desk">Parts Desk</a>** · <a href="https://metadesk-chat.vercel.app">try the chat</a><br>“Anna, Pulsar 150 ku brake pad rendu venum.” It gets that. Tamil, Hindi, English. Not allowed to make up a price.<br><sub>TypeScript · Python · Docker</sub>
-
-**003 · <a href="https://github.com/Maestro2903/maestro-lyrics">Maestro lyrics</a>**<br>Every word as it’s sung, over your Mac. The lock screen too. Karaoke, for people who’d never.<br><sub>Swift</sub>
-
-**004 · <a href="https://github.com/Maestro2903/J.A.R.V.I.S">J.A.R.V.I.S</a>** · in progress<br>Hears you. Says it back. That’s it, for now. Just A Rather Very Idle System.<br><sub>Python · Pipecat · Whisper · Kokoro</sub>
-
-**005 · <a href="https://github.com/Maestro2903/YOLO">YOLO</a>**<br>Knows your face from a webcam. Can open an actual lock. Bad news for my friends.<br><sub>YOLOv8 · DeepFace · TypeScript · Arduino</sub>
-
-**006 · <a href="https://github.com/Maestro2903/GUHAS-JEWEL-WEB">Guhas Jewel</a>**<br>A jewellery showroom, online. The shiny part is out front. The dashboard is in the back.<br><sub>Next.js · Supabase · Turborepo</sub>
+<p align="center"><sub>Not dead. Just documented. Two of them answer the door: <a href="https://tender-agent-nextjs.vercel.app">Tender Desk</a> and <a href="https://metadesk-chat.vercel.app">the Parts Desk chat</a>.</sub></p>
 
 <br />
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="art/toolbox-dark.svg"><img src="art/toolbox-light.svg" width="100%" alt="What is in the toolbox"></picture><img src="art/ticker.svg" width="100%" alt="TypeScript, Python, Swift, Next.js, React, Postgres, AI agents, LangGraph, Claude, Whisper, Supabase, Docker"></p>
 
-- **TypeScript** · JavaScript, but it argues back.
-- **Python** · Indentation as a lifestyle.
-- **Swift** · For the apps. Fast, as advertised.
-- **Claude** · The pair programmer. Doesn’t sleep either.
-- **Postgres** · The elephant never forgets.
-- **Supabase** · A database that says yes.
-- **Docker** · Works on my machine. Now on yours too.
-- **Arduino** · Plus, minus, a blinking LED. Hello, world.
+<p align="center"><img src="art/tools-one.svg" width="410" alt="TypeScript: JavaScript, but it argues back. Python: indentation as a lifestyle. Swift: for the apps. Fast, as advertised. Claude: the pair programmer. Doesn't sleep either.">
+<img src="art/tools-two.svg" width="410" alt="Postgres: the elephant never forgets. Supabase: a database that says yes. Docker: works on my machine. Now on yours too. Arduino: plus, minus, a blinking LED. Hello, world."></p>
 
 <br />
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="art/nights-dark.svg"><img src="art/nights-light.svg" width="100%" alt="A year of late nights"></picture><a href="https://github.com/Maestro2903?tab=repositories"><img src="art/city.svg" width="100%" alt="The last year of contributions as a city at night, a building for each week"></a></p>
 
-<sub>One building, one week. Taller means more Diet Coke. <a href="scripts/year.mjs">A small script</a> draws it again every night, because I won't.</sub>
+<p align="center"><sub>One building, one week. Taller means more Diet Coke. <a href="scripts/year.mjs">A small script</a> draws it again every night, because I won't.</sub></p>
 
 <br />
 
-### Off the clock
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="art/clock-dark.svg"><img src="art/clock-light.svg" width="100%" alt="Where I go off the clock"></picture></p>
 
-- **[The Museum of Almosts](https://maestro.shreeshanthr2006.workers.dev/museum-of-almosts)** · Seven websites that almost didn't happen.
-- **[The Graveyard](https://maestro.shreeshanthr2006.workers.dev/graveyard)** · Finished. Working. Never shipped.
-- **[The Arcade](https://maestro.shreeshanthr2006.workers.dev/arcade)** · Errors pile up. Wins disappear.
-- **[The typewriter](https://maestro.shreeshanthr2006.workers.dev/contact)** · Write to me. Please hesitate to reach out.
+<p align="center"><a href="https://maestro.shreeshanthr2006.workers.dev/museum-of-almosts"><img src="art/door-museum.svg" width="410" alt="The Museum of Almosts. Seven websites that almost didn't happen."></a>
+<a href="https://maestro.shreeshanthr2006.workers.dev/graveyard"><img src="art/door-graveyard.svg" width="410" alt="The Graveyard. Finished. Working. Never shipped."></a>
+<a href="https://maestro.shreeshanthr2006.workers.dev/arcade"><img src="art/door-arcade.svg" width="410" alt="The Arcade. Errors pile up. Wins disappear."></a>
+<a href="https://maestro.shreeshanthr2006.workers.dev/contact"><img src="art/door-typewriter.svg" width="410" alt="The typewriter. Write to me. Please hesitate to reach out."></a></p>
 
 <br />
 
