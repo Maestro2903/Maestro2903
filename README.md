@@ -1,5 +1,7 @@
 <p align="center"><a href="https://maestro.shreeshanthr2006.workers.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="art/hero-dark.svg"><img src="art/hero-light.svg" width="100%" alt="SHREE.SHANTH.R, known as Maestro. Vague ideas in. Working things out. Chennai, India."></picture></a></p>
 
+<p align="center">I build AI agents that show their sources and ask before spending money.<br />Also macOS apps. Fuelled by coffee and Diet Coke.</p>
+
 <p align="center"><img src="art/about-hello.svg" width="410" alt="Hi, I'm Shree Shanth. Maestro, after midnight.">
 <img src="art/about-idea.svg" width="410" alt="I take a vague idea and don't leave it alone until somebody's using it. Mostly AI agents, plus the websites, servers and databases that keep them honest.">
 <img src="art/about-crew.svg" width="410" alt="I design the architecture and the UI/UX. Claude is my pair programmer. We build it together. Coffee and Diet Coke are the fuel.">
