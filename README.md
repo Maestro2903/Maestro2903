@@ -31,9 +31,9 @@
 
 <br />
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="art/nights-dark.svg"><img src="art/nights-light.svg" width="100%" alt="A year of late nights"></picture><a href="https://github.com/Maestro2903?tab=repositories"><img src="art/record.svg" width="100%" alt="The last year of contributions as a vinyl record, a bar for each day"></a></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="art/nights-dark.svg"><img src="art/nights-light.svg" width="100%" alt="A year of late nights"></picture><a href="https://github.com/Maestro2903?tab=repositories"><img src="art/record.svg" width="100%" alt="The last year of contributions as a vinyl record, a bar for each day"></a><a href="https://github.com/Maestro2903?tab=repositories&amp;sort=pushed"><img src="art/tracks.svg" width="100%" alt="Side B: my latest commits to public projects"></a></p>
 
-<p align="center"><sub>One bar, one day. Longer means more Diet Coke. <a href="scripts/year.mjs">A small script</a> draws it again every night, because I won't.</sub></p>
+<p align="center"><sub>One bar, one day. Longer means more Diet Coke. <a href=".github/workflows">A small robot</a> checks for new commits every few minutes and draws both sides again, because I won't.</sub></p>
 
 <br />
 

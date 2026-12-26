@@ -1,5 +1,5 @@
 // Draws the last year of contributions as a record: a bar for each day, clockwise from the top, longer when there was more.
-// Runs every night in .github/workflows/year.yml. No packages: only Node and GitHub's own API.
+// Runs every few minutes in .github/workflows/year.yml. No packages: only Node and GitHub's own API.
 import { readFileSync, writeFileSync } from "node:fs";
 
 const login = process.env.LOGIN ?? "Maestro2903", here = (p) => new URL(p, import.meta.url), json = (p) => JSON.parse(readFileSync(here(p)));

@@ -1,10 +1,11 @@
-name: Draw the year
+name: Draw the record
 on:
   schedule:
-    - cron: "40 19 * * *" # 01:10 in India
+    - cron: "3-59/10 * * * *" # GitHub may start it late when it is busy
   workflow_dispatch:
 permissions:
   contents: write
+concurrency: draw
 jobs:
   draw:
     runs-on: ubuntu-latest
@@ -14,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node scripts/year.mjs
+      - run: node scripts/year.mjs && node scripts/tracks.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Save it when it changed
@@ -22,5 +23,6 @@ jobs:
           git diff --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "The year, drawn again"
+          git commit -am "The record, drawn again"
+          git pull --rebase
           git push
